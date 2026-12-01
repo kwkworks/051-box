@@ -52,7 +52,8 @@ meRouter.patch('/', async (req, res) => {
 meRouter.post('/reapply', async (req, res) => {
   const role = unwrap(await req.sb.rpc('reapply_membership'));
   // 다시 신청도 관리자에게 알린다 (하루 한 번까지)
-  sendSignupPushLater(req.userId, `${req.userId}:re:${new Date().toISOString().slice(0, 10)}`, req.profile.nickname);
+  const kstDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date()); // 한국 날짜 기준 하루 한 번
+  sendSignupPushLater(req.userId, `${req.userId}:re:${kstDay}`, req.profile.nickname);
   res.json({ role });
 });
 

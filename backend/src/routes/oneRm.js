@@ -70,14 +70,13 @@ oneRmRouter.post('/', async (req, res) => {
   const record = unwrap(
     await req.sb.from('one_rm_records').insert(body).select('id, movement, is_custom, unit, weight_lb, time_sec, reps, minutes, achieved_on').single(),
   );
-  // 트리거가 PR이면 명예의 벽에 기록했는지 확인해서 알려준다
+  // 트리거가 PR이면 명예의 벽에 이 기록을 올렸는지 확인해서 알려준다 (이 기록에 붙은 PR만 본다)
   const { data: pr } = await req.sb
     .from('activities')
-    .select('id, payload')
+    .select('id')
     .eq('user_id', req.userId)
     .eq('kind', 'pr')
-    .gte('created_at', new Date(Date.now() - 10_000).toISOString())
-    .contains('payload', { movement: record.movement })
+    .eq('one_rm_id', record.id)
     .limit(1)
     .maybeSingle();
   res.status(201).json({ record: clean(record), isPr: Boolean(pr) });

@@ -28,23 +28,44 @@ export function normalizeCafeUrl(input) {
   } catch {
     return null;
   }
+  const id = cafeArticleId(u, 0);
+  return id ? `${CAFE_URL_BASE}/${id}` : null;
+}
+
+const CAFE_CLUB_ID = '31088296';
+const isCafeHost = (u) => /^https?:$/.test(u.protocol) && /^(m\.)?cafe\.naver\.com$/i.test(u.hostname);
+// 주소의 자리(경로·이름표)를 하나씩 보고 우리 카페 글 번호만 꺼낸다.
+// 주소 어딘가에 우리 카페 이름이 들어 있기만 한 다른 카페 글은 거절 (예: cafes/999/articles/77?x=31088296)
+function cafeArticleId(u, depth) {
   // 네이버 카페 주소만 (다른 사이트 주소 안에 카페 주소가 들어 있는 경우는 거절)
-  if (!/^https?:$/.test(u.protocol) || !/^(m\.)?cafe\.naver\.com$/i.test(u.hostname)) return null;
-  // 주소 안에 여러 번 인코딩된 부분(%253D 등)을 풀어서 찾는다
-  let text = s;
-  for (let i = 0; i < 3; i++) {
-    let next;
-    try {
-      next = decodeURIComponent(text);
-    } catch {
-      break;
-    }
-    if (next === text) break;
-    text = next;
+  if (!isCafeHost(u)) return null;
+  const path = u.pathname;
+  let m = path.match(/^\/crossfit051\/(\d{1,12})\/?$/i);
+  if (m) return m[1];
+  m = path.match(/\/cafes\/(\d{1,12})\/articles\/(\d{1,12})\/?$/i);
+  if (m) return m[1] === CAFE_CLUB_ID ? m[2] : null;
+  if (/^\/ArticleRead\.nhn$/i.test(path)) {
+    const article = u.searchParams.get('articleid') ?? '';
+    return u.searchParams.get('clubid') === CAFE_CLUB_ID && /^\d{1,12}$/.test(article) ? article : null;
   }
-  if (!/(crossfit051|31088296)/i.test(text)) return null;
-  const m = text.match(/articles\/(\d{1,12})/i) || text.match(/crossfit051\/(\d{1,12})(?:[/?#&]|$)/i) || text.match(/articleid=(\d{1,12})/i);
-  return m ? `${CAFE_URL_BASE}/${m[1]}` : null;
+  // PC 주소창 주소: crossfit051?iframe_url_utf8=(한두 번 인코딩된 ArticleRead.nhn 주소)
+  if (depth === 0 && /^\/crossfit051\/?$/i.test(path)) {
+    let inner = u.searchParams.get('iframe_url_utf8') ?? u.searchParams.get('iframe_url');
+    if (!inner) return null;
+    for (let i = 0; i < 3 && /%[0-9a-f]{2}/i.test(inner); i++) {
+      try {
+        inner = decodeURIComponent(inner);
+      } catch {
+        return null;
+      }
+    }
+    try {
+      return cafeArticleId(new URL(inner, 'https://cafe.naver.com'), 1);
+    } catch {
+      return null;
+    }
+  }
+  return null;
 }
 
 // 카페 앱의 '공유 → 링크 복사'로 받은 짧은 주소(https://naver.me/xxxx)는 네이버가 알려주는 원래 주소로 바꿔서 확인한다.
@@ -57,6 +78,7 @@ export async function resolveCafeUrl(input) {
   try {
     const res = await fetch(s, { method: 'GET', redirect: 'manual', signal: AbortSignal.timeout(5000) });
     const loc = res.headers.get('location');
+    await res.body?.cancel(); // 글 내용은 받지 않는다
     return loc ? normalizeCafeUrl(new URL(loc, s).toString()) : null;
   } catch {
     return null;

@@ -8,7 +8,7 @@ name: DB 백업
 
 on:
   schedule:
-    - cron: '0 19 * * *' # 매일 04:00 (한국 시간)
+    - cron: '23 18 * * *' # 매일 03:23 (한국 시간). 정각은 GitHub 예약 실행이 몰려 몇 시간씩 밀려서 정각을 피한다
   workflow_dispatch: # Actions 화면에서 "Run workflow"로 바로 실행
 
 permissions:
