@@ -17,7 +17,7 @@
 | 비용 | 모두 무료 플랜 (월 0원) |
 | 규모 | 회원 수십 명 수준. 무료 한도 안에서 운영 |
 
-구조 그림과 선택 이유는 [README.md](../README.md), [architecture-notion.md](architecture-notion.md), [design.md](design.md), [decisions.md](decisions.md)(D1~D74)에 있다.
+구조 그림과 선택 이유는 [README.md](../README.md), [architecture-notion.md](architecture-notion.md), [design.md](design.md), [decisions.md](decisions.md)(D1~D75)에 있다.
 
 ## 2. 계정과 접근 권한 (가장 먼저 확인)
 
@@ -113,7 +113,7 @@ box-community/
 │     └─ errors.js      DB 오류 → 사용자에게 보여줄 안전한 문구
 ├─ supabase/
 │  ├─ migrations/       0001~0031 (순서대로, 손으로 SQL Editor에서 실행)
-│  ├─ tests/rls_test.sql  보안 규칙 테스트 (159개)
+│  ├─ tests/rls_test.sql  보안 규칙 테스트 (161개)
 │  ├─ tests/push_check.sql  알림 상태 읽기 전용 점검
 │  └─ check_sql.py      SQL 괄호 짝 검사
 ├─ .github/workflows/db-backup.yml   매일 DB 백업
@@ -175,7 +175,7 @@ DB 변경은 **자동 배포되지 않는다.** 순서가 중요하다.
 2. **GitHub**: Dependabot·비밀값 유출 경고 0건, 접근 권한(소유자만), 배포 키·웹훅 없음, 백업 Actions 성공
 3. **코드**: `npm audit`, 추적 파일에 비밀값 없는지 검색, 경로 등록 목록
 4. **화면**: dev-preview의 모든 탭을 휴대폰(344·360·393·412·440)·태블릿(768)·PC(1280) 크기로 확인, 다크 모드
-5. **DB**: `rls_test.sql` 전부 통과 (현재 159개)
+5. **DB**: `rls_test.sql` 전부 통과 (현재 161개)
 6. 결과를 [decisions.md](decisions.md)에 새 번호(D75…)로 기록
 - **점검 중에는 실제 서비스에 쓰기 요청(POST·PUT·DELETE)을 보내지 않는다.** 일부 요청은 실제 푸시 알림이나 카페 글을 만든다.
 
@@ -227,9 +227,9 @@ DB 변경은 **자동 배포되지 않는다.** 순서가 중요하다.
 | [docs/PRD.md](PRD.md) | 기획(문제, 대상, 기능, 화면, 데이터) |
 | [docs/design.md](design.md) | 기술 설계, API, 보안 설계 |
 | [docs/architecture-notion.md](architecture-notion.md) | 서비스 구성 한눈에 정리 |
-| [docs/decisions.md](decisions.md) | 모든 결정과 점검 기록(D1~D74). **"왜 이렇게 했지?"의 답** |
+| [docs/decisions.md](decisions.md) | 모든 결정과 점검 기록(D1~D75). **"왜 이렇게 했지?"의 답** |
 | [docs/setup.md](setup.md) | 서비스 최초 설정(Supabase, 로그인, 배포, 푸시, 네이버) |
 | [docs/backup.md](backup.md) | 백업과 복원 |
-| [docs/security-test.md](security-test.md) | RLS 보안 테스트 기록(159/159) |
+| [docs/security-test.md](security-test.md) | RLS 보안 테스트 기록(161/161) |
 | [docs/cafe/](cafe) | 카페 공지 문구, 설치 QR |
 | [CLAUDE.md](../CLAUDE.md) | Claude Code가 자동으로 읽는 작업 규칙 |

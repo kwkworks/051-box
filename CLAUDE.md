@@ -1,6 +1,6 @@
 # 051 BOX 작업 규칙 (Claude Code용)
 
-크로스핏051 회원 커뮤니티 앱. 구조·계정·운영 방법은 **[docs/HANDOVER.md](docs/HANDOVER.md)** 를 먼저 읽는다. 결정 이유는 [docs/decisions.md](docs/decisions.md)(D1~D74).
+크로스핏051 회원 커뮤니티 앱. 구조·계정·운영 방법은 **[docs/HANDOVER.md](docs/HANDOVER.md)** 를 먼저 읽는다. 결정 이유는 [docs/decisions.md](docs/decisions.md)(D1~D75).
 
 ## 사용자
 - 사용자는 크로스핏051 박스의 **운영자이자 앱의 관리자**다. 웹 개발은 처음이라 한 단계씩, 선택지의 장단점과 함께 설명한다.

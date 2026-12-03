@@ -443,6 +443,16 @@ begin
   delete from public.events where title in ('rls-test 접수 전 대회', 'rls-test 순서');
   delete from public.event_comments where body like 'rls-test%';
 
+  -- 0031: 접수 마감을 비워 둔 일정도 시작 후 12시간이 지나면 참가 신청 불가 (임시 회원 m으로만 신청)
+  --  161은 경계 확인: 시작 후 11시간이면 아직 신청된다 (160이 다른 이유로 막힌 게 아님을 보여 준다)
+  insert into public.events (kind, title, starts_at, created_by)
+    values ('gathering', 'rls-test 지난 일정', now() - interval '13 hours', d),
+           ('gathering', 'rls-test 막 시작한 일정', now() - interval '11 hours', d);
+  insert into rls_results values
+  (160, '접수 마감이 없고 시작 후 12시간 지난 일정에 참가 신청', 'err:P0001 신청이 마감되었습니다', pg_temp.run_as(m, 'insert into public.event_participants (event_id) select id from public.events where title = ''rls-test 지난 일정''')),
+  (161, '접수 마감이 없고 시작 후 11시간인 일정에 참가 신청', 'ok:1', pg_temp.run_as(m, 'insert into public.event_participants (event_id) select id from public.events where title = ''rls-test 막 시작한 일정'''));
+  delete from public.events where title in ('rls-test 지난 일정', 'rls-test 막 시작한 일정');  -- 신청 기록도 함께 지워진다
+
   -- 0028: Q&A 새 문의 알림 대상은 서버 비밀값으로만
   insert into rls_results values
   (151, '비로그인으로 Q&A 알림 대상 요청 (틀린 비밀값)', 'err', pg_temp.run_as(null, format('select * from public.push_claim_qna(''wrong'', %L)', gen_random_uuid())));
