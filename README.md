@@ -5,6 +5,7 @@
 
 - **배포 주소:** https://051-box.vercel.app (백엔드 API: https://zero51-box.onrender.com/health)
 - 회원 전용 서비스라 로그인 후 관리자 승인이 필요합니다. 무료 서버라 오래 쉬었다면 첫 접속에 최대 1분 걸릴 수 있습니다.
+- **유지보수를 이어받는다면:** [docs/HANDOVER.md](docs/HANDOVER.md)부터 (계정, 환경변수, 배포, 점검, 알려진 한계)
 - **기획 문서:** [docs/PRD.md](docs/PRD.md) · 설계: [docs/design.md](docs/design.md) · 결정 기록: [docs/decisions.md](docs/decisions.md)
 
 ## 주요 기능
