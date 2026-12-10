@@ -63,10 +63,9 @@ export function createApp() {
       keyGenerator: (req) => req.userId,
       ...opts,
     });
-  const isPing = (req) => /^\/chat\/session\/[^/]+\/ping$/.test(req.path);
   const userLimiter = perUser({ windowMs: 15 * 60 * 1000, limit: 900 });
-  // 접속 유지 신호(30초마다)는 쓰기 제한에서 뺀다
-  const writeLimiter = perUser({ windowMs: 60 * 1000, limit: 60, skip: (req) => req.method === 'GET' || isPing(req) });
+  // 쓰기 요청(GET 이외)은 1분에 60번까지
+  const writeLimiter = perUser({ windowMs: 60 * 1000, limit: 60, skip: (req) => req.method === 'GET' });
 
   // 매일 20:30 예약 작업이 부르는 WOD 공개 알림 (로그인 없음, 하루 한 번만 실제로 보냄)
   app.use('/push', pushPublicRouter);

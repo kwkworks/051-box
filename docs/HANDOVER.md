@@ -17,7 +17,7 @@
 | 비용 | 모두 무료 플랜 (월 0원) |
 | 규모 | 회원 수십 명 수준. 무료 한도 안에서 운영 |
 
-구조 그림과 선택 이유는 [README.md](../README.md), [architecture-notion.md](architecture-notion.md), [design.md](design.md), [decisions.md](decisions.md)(D1~D75)에 있다.
+구조 그림과 선택 이유는 [README.md](../README.md), [architecture-notion.md](architecture-notion.md), [design.md](design.md), [decisions.md](decisions.md)(D1~D76)에 있다.
 
 ## 2. 계정과 접근 권한 (가장 먼저 확인)
 
@@ -170,7 +170,7 @@ DB 변경은 **자동 배포되지 않는다.** 순서가 중요하다.
 
 ## 9. 정기 점검 루틴 (1~2주에 한 번 권장)
 
-과거 기록: D49, D50, D62, D73, D74. 같은 방식으로 한다.
+과거 기록: D49, D50, D62, D73, D74, D75, D76. 같은 방식으로 한다.
 1. **실제 사이트 읽기 전용 확인**: 화면 주소들 200, 로그인 없는 서버 요청 401, 다른 사이트에서 보낸 요청 403, `/dev-preview`·`.env`·`.git` 404, 보안 헤더, 인증서 만료일
 2. **GitHub**: Dependabot·비밀값 유출 경고 0건, 접근 권한(소유자만), 배포 키·웹훅 없음, 백업 Actions 성공
 3. **코드**: `npm audit`, 추적 파일에 비밀값 없는지 검색, 경로 등록 목록
@@ -227,7 +227,7 @@ DB 변경은 **자동 배포되지 않는다.** 순서가 중요하다.
 | [docs/PRD.md](PRD.md) | 기획(문제, 대상, 기능, 화면, 데이터) |
 | [docs/design.md](design.md) | 기술 설계, API, 보안 설계 |
 | [docs/architecture-notion.md](architecture-notion.md) | 서비스 구성 한눈에 정리 |
-| [docs/decisions.md](decisions.md) | 모든 결정과 점검 기록(D1~D75). **"왜 이렇게 했지?"의 답** |
+| [docs/decisions.md](decisions.md) | 모든 결정과 점검 기록(D1~D76). **"왜 이렇게 했지?"의 답** |
 | [docs/setup.md](setup.md) | 서비스 최초 설정(Supabase, 로그인, 배포, 푸시, 네이버) |
 | [docs/backup.md](backup.md) | 백업과 복원 |
 | [docs/security-test.md](security-test.md) | RLS 보안 테스트 기록(161/161) |
