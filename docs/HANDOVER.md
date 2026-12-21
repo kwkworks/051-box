@@ -17,7 +17,7 @@
 | 비용 | 모두 무료 플랜 (월 0원) |
 | 규모 | 회원 수십 명 수준. 무료 한도 안에서 운영 |
 
-구조 그림과 선택 이유는 [README.md](../README.md), [architecture-notion.md](architecture-notion.md), [design.md](design.md), [decisions.md](decisions.md)(D1~D76)에 있다.
+구조 그림과 선택 이유는 [README.md](../README.md), [architecture-notion.md](architecture-notion.md), [design.md](design.md), [decisions.md](decisions.md)(D1~D77)에 있다.
 
 ## 2. 계정과 접근 권한 (가장 먼저 확인)
 
@@ -170,7 +170,7 @@ DB 변경은 **자동 배포되지 않는다.** 순서가 중요하다.
 
 ## 9. 정기 점검 루틴 (1~2주에 한 번 권장)
 
-과거 기록: D49, D50, D62, D73, D74, D75, D76. 같은 방식으로 한다.
+과거 기록: D49, D50, D62, D73, D74, D75, D76, D77. 같은 방식으로 한다.
 1. **실제 사이트 읽기 전용 확인**: 화면 주소들 200, 로그인 없는 서버 요청 401, 다른 사이트에서 보낸 요청 403, `/dev-preview`·`.env`·`.git` 404, 보안 헤더, 인증서 만료일
 2. **GitHub**: Dependabot·비밀값 유출 경고 0건, 접근 권한(소유자만), 배포 키·웹훅 없음, 백업 Actions 성공
 3. **코드**: `npm audit`, 추적 파일에 비밀값 없는지 검색, 경로 등록 목록
@@ -184,7 +184,7 @@ DB 변경은 **자동 배포되지 않는다.** 순서가 중요하다.
 | 항목 | 상태 |
 |---|---|
 | GPS 출석 체크 | **보류** (운영자 결정, 2026-11-22). 구현 가능성만 검토함 |
-| 갤럭시 A23(삼성 인터넷 설치 앱)의 알림 | 응답 없는 허용 창 대비 보완과 안내 카드를 넣었으나 **실제 동작을 운영자가 확인하지 않음** |
+| 갤럭시 A23(삼성 인터넷 설치 앱)의 알림 | 응답 없는 허용 창 대비 보완과 안내 카드를 넣었으나 **안내를 다 따라도 켜지지 않음** (2026-12-21 운영자 확인, 원인 미확정 → D77) |
 | 네이버 카페 글 삭제 동기화 | 네이버가 지원하지 않음. 앱에서 지워도 카페 글은 남는다 |
 | 카페 API 글 모양 | API로 올린 글은 예전 편집기(SmartEditor) 모양. 카페에서 먼저 쓴 글(SmartEditor ONE)은 글 주소를 붙여 연결한다 |
 | 카페 글 중복 가능성(가설) | 올리기는 성공했는데 올림 표시 저장이 실패하면 다음 예비 호출에서 중복 가능. 근거는 없고 확인된 적 없음 |
@@ -227,7 +227,7 @@ DB 변경은 **자동 배포되지 않는다.** 순서가 중요하다.
 | [docs/PRD.md](PRD.md) | 기획(문제, 대상, 기능, 화면, 데이터) |
 | [docs/design.md](design.md) | 기술 설계, API, 보안 설계 |
 | [docs/architecture-notion.md](architecture-notion.md) | 서비스 구성 한눈에 정리 |
-| [docs/decisions.md](decisions.md) | 모든 결정과 점검 기록(D1~D76). **"왜 이렇게 했지?"의 답** |
+| [docs/decisions.md](decisions.md) | 모든 결정과 점검 기록(D1~D77). **"왜 이렇게 했지?"의 답** |
 | [docs/setup.md](setup.md) | 서비스 최초 설정(Supabase, 로그인, 배포, 푸시, 네이버) |
 | [docs/backup.md](backup.md) | 백업과 복원 |
 | [docs/security-test.md](security-test.md) | RLS 보안 테스트 기록(161/161) |
